@@ -1,0 +1,13 @@
+services:
+  xeneon-graph-proxy:
+    build: .
+    container_name: xeneon-graph-proxy
+    restart: unless-stopped
+    ports:
+      - "8585:8585"
+    environment:
+      - MS_TENANT=${MS_TENANT:-organizations}
+      - MS_CLIENT_ID=${MS_CLIENT_ID:-14d82eec-204b-4c2f-b7e8-296a70dae67e}
+      - TZ_NAME=${TZ_NAME:-America/New_York}
+    volumes:
+      - ./data:/data
