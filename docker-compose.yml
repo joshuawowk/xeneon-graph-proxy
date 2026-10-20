@@ -1,5 +1,6 @@
 services:
   xeneon-graph-proxy:
+    image: ghcr.io/joshuawowk/xeneon-graph-proxy:latest
     build: .
     container_name: xeneon-graph-proxy
     restart: unless-stopped

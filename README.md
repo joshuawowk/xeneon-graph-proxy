@@ -1,5 +1,8 @@
 # xeneon-graph-proxy
 
+[![Release](https://img.shields.io/github/v/release/joshuawowk/xeneon-graph-proxy)](https://github.com/joshuawowk/xeneon-graph-proxy/releases)
+[![License: MIT](https://img.shields.io/github/license/joshuawowk/xeneon-graph-proxy)](LICENSE)
+
 Tiny zero-dependency Node service that signs in to **Microsoft Graph** once (device-code flow), keeps tokens refreshed on disk, and serves clean CORS-enabled JSON to the CORSAIR Xeneon Edge iCUE widgets:
 
 - [icue-widget-mstodo](https://github.com/joshuawowk/icue-widget-mstodo) → `/api/todo/tasks`
@@ -7,13 +10,27 @@ Tiny zero-dependency Node service that signs in to **Microsoft Graph** once (dev
 
 Why a proxy? Microsoft Graph requires OAuth2 — there's no static API key a display widget could hold, and corporate tenants typically disallow long-lived secrets in client-side code. This service does the auth dance once, server-side, on your LAN.
 
-## Quick start (Docker)
+## Install
+
+Multi-arch image (linux/amd64, linux/arm64) on GHCR:
+
+```bash
+docker run -d --name xeneon-graph-proxy --restart unless-stopped \
+  -p 8585:8585 -v "$PWD/data:/data" \
+  ghcr.io/joshuawowk/xeneon-graph-proxy:latest
+```
+
+Or with Compose (pulls the published image; `docker compose up -d --build` builds from source instead):
 
 ```bash
 git clone https://github.com/joshuawowk/xeneon-graph-proxy
 cd xeneon-graph-proxy
-docker compose up -d --build
+docker compose up -d
+```
 
+## Quick start
+
+```bash
 # start sign-in
 curl -X POST http://localhost:8585/auth/start
 # → { "user_code": "ABC-DEF-GHJ", "verification_uri": "https://microsoft.com/devicelogin" }
